@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+    <div class="card">
+        <h1>My Profile</h1>
+        {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="Profile Avatar" class="avatar" style="width:80px;height:80px;margin-bottom:10px;">
+        {% endif %}
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Housing / Room:</strong> {{ profile.room_or_block|default:"Not set" }}</p>
+        <form method="post" enctype="multipart/form-data" style="margin-top:12px;">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-row">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn">Update Profile</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>My Listed Books</h2>
+        {% for book in user_books %}
+            <p><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a> — {{ book.get_status_display }}</p>
+        {% empty %}
+            <p>You have not listed any books yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

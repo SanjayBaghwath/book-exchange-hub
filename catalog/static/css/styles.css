@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1f2937; line-height: 1.5; }
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.navbar { background: #1e3a8a; color: #fff; padding: 14px 16px; }
+.nav-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nav-links a, .nav-links button { color: #fff; text-decoration: none; background: none; border: none; cursor: pointer; font-size: 14px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.badge-available { background: #dcfce7; color: #166534; }
+.badge-reserved { background: #fee2e2; color: #991b1b; }
+.btn { display: inline-block; padding: 8px 14px; border-radius: 6px; background: #2563eb; color: #fff; text-decoration: none; border: none; cursor: pointer; font-size: 14px; }
+.btn-danger { background: #dc2626; }
+.btn-secondary { background: #4b5563; }
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; font-weight: bold; margin-bottom: 4px; }
+.form-row input, .form-row select, .form-row textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.errorlist { color: #dc2626; list-style: none; font-size: 13px; margin-top: 4px; }
+.messages { list-style: none; margin-bottom: 16px; }
+.messages li { background: #dbeafe; color: #1e40af; padding: 10px 14px; border-radius: 6px; margin-bottom: 8px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #cbd5e1; }
+.avatar-sm { width: 28px; height: 28px; vertical-align: middle; }
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.filter-bar input, .filter-bar select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+@media (max-width: 600px) { .nav-inner { flex-direction: column; align-items: flex-start; } }
