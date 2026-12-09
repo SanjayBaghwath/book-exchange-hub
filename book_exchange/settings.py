@@ -13,6 +13,14 @@ ALLOWED_HOSTS = [
     for h in os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
     if h.strip()
 ]
+CSRF_TRUSTED_ORIGINS = [
+    h.strip()
+    for h in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://book-exchange-hub-owzs.onrender.com",
+    ).split(",")
+    if h.strip()
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
