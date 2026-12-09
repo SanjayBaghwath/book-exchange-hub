@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+{% block title %}Book Catalog{% endblock %}
+{% block content %}
+    <h1>Academic Book & Study Resource Exchange</h1>
+
+    <form method="get" class="filter-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search title, author, ISBN">
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option value="AVAILABLE" {% if status_filter == "AVAILABLE" %}selected{% endif %}>Available</option>
+            <option value="RESERVED" {% if status_filter == "RESERVED" %}selected{% endif %}>Reserved / Borrowed</option>
+        </select>
+        <button type="submit" class="btn">Filter</button>
+    </form>
+
+    {% for book in page_obj %}
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h2><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h2>
+                {% if book.status == "AVAILABLE" %}
+                    <span class="badge badge-available">Available</span>
+                {% else %}
+                    <span class="badge badge-reserved">Reserved / Borrowed</span>
+                {% endif %}
+            </div>
+            <p><strong>Author:</strong> {{ book.author }} | <strong>ISBN:</strong> {{ book.isbn }} | <strong>Edition:</strong> {{ book.edition }}</p>
+            <p><strong>Copies:</strong> {{ book.copies_available }} | <strong>Mode:</strong> {{ book.get_exchange_mode_display }}</p>
+            <p>
+                <strong>Listed by:</strong>
+                {% if book.owner.profile.avatar %}
+                    <img src="{{ book.owner.profile.avatar.url }}" alt="Owner avatar" class="avatar avatar-sm">
+                {% endif %}
+                {{ book.owner.username }}
+            </p>
+        </div>
+    {% empty %}
+        <div class="card"><p>No books found.</p></div>
+    {% endfor %}
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&status={{ status_filter }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}&q={{ query }}&status={{ status_filter }}">Next</a>
+        {% endif %}
+    </div>
+{% endblock %}
